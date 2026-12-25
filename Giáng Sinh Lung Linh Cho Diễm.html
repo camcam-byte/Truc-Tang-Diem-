@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáng Sinh Lung Linh Cho Diễm — Lớp 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#070b19',
+            abyss: '#0d152b',
+            gold: '#f5c76b',
+            crimson: '#d93848',
+            amberGlow: '#ff9d42',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --glow-gold: rgba(245, 199, 107, 0.55);
+      --glow-fire: rgba(255, 138, 56, 0.45);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #142142 0%, #090f21 48%, #040711 100%);
+      color: #f8f5ee;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle starfield overlay */
+    .stars-bg {
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 28% 8%, rgba(255,240,200,0.7), transparent),
+        radial-gradient(2px 2px at 46% 22%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1.2px 1.2px at 67% 12%, rgba(255,230,170,0.8), transparent),
+        radial-gradient(1.8px 1.8px at 84% 26%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 92% 9%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.4px 1.4px at 5% 42%, rgba(255,240,210,0.5), transparent),
+        radial-gradient(1.2px 1.2px at 96% 48%, rgba(255,255,255,0.55), transparent);
+      animation: starTwinkle 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    /* Glassmorphism panels */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(20, 32, 62, 0.72), rgba(10, 16, 34, 0.84));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 199, 107, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Tree Star Pulse */
+    @keyframes starPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px #ffd166) drop-shadow(0 0 26px #f59e0b); transform: scale(1) rotate(0deg); }
+      50% { filter: drop-shadow(0 0 18px #fff3b0) drop-shadow(0 0 42px #fbbf24); transform: scale(1.08) rotate(4deg); }
+    }
+    .tree-star {
+      transform-origin: center;
+      animation: starPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Twinkling ornaments */
+    @keyframes blinkLight {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.86); }
+    }
+    .light-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blinkLight var(--dur, 2s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .ornament-btn {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+    }
+    .ornament-btn:hover {
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 10px rgba(255, 232, 163, 0.95));
+    }
+
+    /* Fireplace flame animation */
+    @keyframes flameFlickerA {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); opacity: 0.95; }
+      25% { transform: scaleY(1.12) scaleX(0.94) skewX(-2deg); opacity: 1; }
+      50% { transform: scaleY(0.92) scaleX(1.05) skewX(2.5deg); opacity: 0.88; }
+      75% { transform: scaleY(1.08) scaleX(0.97) skewX(-1deg); opacity: 0.97; }
+    }
+    @keyframes flameFlickerB {
+      0%, 100% { transform: scaleY(0.96) scaleX(1.03) skewX(1deg); opacity: 0.9; }
+      35% { transform: scaleY(1.16) scaleX(0.9) skewX(-3deg); opacity: 1; }
+      70% { transform: scaleY(0.88) scaleX(1.06) skewX(2deg); opacity: 0.85; }
+    }
+    .flame-main {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameFlickerA 0.95s ease-in-out infinite;
+    }
+    .flame-inner {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameFlickerB 0.68s ease-in-out infinite;
+    }
+
+    @keyframes hearthGlow {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .hearth-ambient {
+      animation: hearthGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Stocking gentle sway */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    .stocking {
+      transform-origin: top center;
+      animation: sway 4.2s ease-in-out infinite;
+    }
+
+    /* Wish fade transition */
+    @keyframes wishFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .wish-animate {
+      animation: wishFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070b19; }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 199, 107, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="relative min-h-screen font-sans selection:bg-gold/30 selection:text-gold">
+  <!-- Full-viewport falling snow canvas -->
+  <canvas id="snowCanvas" class="pointer-events-none fixed inset-0 z-30 h-full w-full"></canvas>
+
+  <!-- Ambient stars & soft aurora glow -->
+  <div class="stars-bg pointer-events-none fixed inset-0 z-0"></div>
+  <div class="pointer-events-none fixed -top-32 left-1/2 z-0 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-amber-500/10 blur-[130px]"></div>
+
+  <!-- Main Content -->
+  <div class="relative z-20 mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Top Controls Bar -->
+    <header class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-abyss/70 px-4 py-3 backdrop-blur-md">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-crimson/25 text-lg text-gold ring-1 ring-gold/40">🎄</span>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-gold/90">Mùa Đông Lớp 12</p>
+          <p class="text-sm font-semibold text-amber-50">Dành riêng cho Diễm</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="musicToggleBtn" type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-gold/35 bg-white/5 px-3.5 py-2 text-xs font-medium text-amber-100 transition hover:border-gold hover:bg-gold/15 active:scale-95"
+          aria-pressed="false">
+          <span id="musicIcon">🔇</span>
+          <span id="musicLabel">Nhạc Giáng Sinh: Tắt</span>
+        </button>
+
+        <button id="snowToggleBtn" type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-sky-300/30 bg-sky-400/10 px-3.5 py-2 text-xs font-medium text-sky-100 transition hover:border-sky-300/70 hover:bg-sky-400/20 active:scale-95">
+          <span>❄️</span>
+          <span id="snowLabel">Tuyết: Vừa</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Title -->
+    <section class="mb-8 text-center">
+      <p class="mb-2 inline-block rounded-full border border-gold/30 bg-gold/10 px-4 py-1 text-xs font-medium tracking-wide text-gold">
+        ✨ Merry Christmas • Năm Cuối Cấp Rực Rỡ ✨
+      </p>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-amber-50 drop-shadow-[0_4px_24px_rgba(245,199,107,0.35)] sm:text-6xl">
+        Giáng Sinh Ấm Áp Cho <span class="bg-gradient-to-r from-amber-200 via-gold to-rose-300 bg-clip-text text-transparent">Diễm</span>
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        Lớp 12 rồi — vừa bận rộn với đề cương, vừa nhiều kỷ niệm đẹp. Chạm vào từng quả châu trên cây thông để mở lời chúc bí mật, hoặc bấm <span class="font-semibold text-gold">Đổi lời chúc</span> để đọc thật nhiều điều lành nhé!
+      </p>
+    </section>
+
+    <!-- Main 2-Column Interactive Stage -->
+    <main class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <!-- Left Column: Sparkling Christmas Tree -->
+      <section class="glass-card relative flex flex-col items-center rounded-3xl p-5 sm:p-6 lg:col-span-5">
+        <div class="mb-2 flex w-full items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-gold/85">Cây Thông Tương Tác</span>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200 ring-1 ring-emerald-400/30">
+            Bấm châu để mở quà
+          </span>
+        </div>
+
+        <div class="relative w-full max-w-[360px]">
+          <!-- Soft radial aura behind tree -->
+          <div class="pointer-events-none absolute inset-x-6 top-10 bottom-8 rounded-full bg-amber-400/15 blur-3xl"></div>
+
+          <svg id="treeSvg" viewBox="0 0 360 440" class="relative z-10 h-auto w-full select-none" role="img" aria-label="Cây thông Giáng Sinh lấp lánh có các quả châu tương tác">
+            <defs>
+              <linearGradient id="foliageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1b7a57" />
+                <stop offset="55%" stop-color="#0f513b" />
+                <stop offset="100%" stop-color="#082d22" />
+              </linearGradient>
+              <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4a2818" />
+                <stop offset="50%" stop-color="#7c472a" />
+                <stop offset="100%" stop-color="#361c10" />
+              </linearGradient>
+              <radialGradient id="starGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fffbe0" />
+                <stop offset="55%" stop-color="#ffd166" />
+                <stop offset="100%" stop-color="#e08e1b" />
+              </radialGradient>
+              <filter id="bulbGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="2.6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Snow mound at base -->
+            <ellipse cx="180" cy="414" rx="135" ry="18" fill="#dcebff" opacity="0.88" />
+            <ellipse cx="180" cy="418" rx="150" ry="12" fill="#a8c7eb" opacity="0.45" />
+
+            <!-- Trunk -->
+            <rect x="156" y="352" width="48" height="58" rx="6" fill="url(#trunkGrad)" />
+
+            <!-- Tree Tiers -->
+            <path d="M180 68 L92 186 L132 186 L72 266 L124 266 L56 356 L304 356 L236 266 L288 266 L228 186 L268 186 Z" fill="url(#foliageGrad)" />
+
+            <!-- Snow accents on branches -->
+            <path d="M180 68 L142 120 Q162 114 180 124 Q198 114 218 120 Z" fill="#eef6ff" opacity="0.85" />
+            <path d="M132 186 Q156 176 180 190 Q204 176 228 186 L216 170 Q180 182 144 170 Z" fill="#eef6ff" opacity="0.72" />
+            <path d="M124 266 Q152 254 180 270 Q208 254 236 266 L222 248 Q180 262 138 248 Z" fill="#eef6ff" opacity="0.65" />
+
+            <!-- Garland ribbons -->
+            <path d="M124 156 Q180 186 236 154" fill="none" stroke="#f5c76b" stroke-width="2.6" stroke-dasharray="5 4" opacity="0.85" />
+            <path d="M100 238 Q180 276 260 235" fill="none" stroke="#ffd6e0" stroke-width="2.4" stroke-dasharray="4 5" opacity="0.8" />
+            <path d="M84 324 Q180 364 276 322" fill="none" stroke="#f5c76b" stroke-width="2.8" stroke-dasharray="6 4" opacity="0.85" />
+
+            <!-- Twinkling fairy lights -->
+            <g id="fairyLights" filter="url(#bulbGlow)"></g>
+
+            <!-- Interactive Ornaments (populated/wired cleanly) -->
+            <g id="ornamentsLayer"></g>
+
+            <!-- Golden Top Star -->
+            <g class="tree-star">
+              <polygon points="180,22 192,48 220,51 199,70 205,98 180,84 155,98 161,70 140,51 168,48"
+                fill="url(#starGrad)" stroke="#fff3b0" stroke-width="1.5" />
+            </g>
+
+            <!-- Gift boxes under tree -->
+            <g transform="translate(96, 374)">
+              <rect x="0" y="6" width="38" height="32" rx="4" fill="#d93848" />
+              <rect x="16" y="6" width="6" height="32" fill="#f5c76b" />
+              <rect x="0" y="19" width="38" height="6" fill="#f5c76b" />
+            </g>
+            <g transform="translate(226, 378)">
+              <rect x="0" y="4" width="34" height="28" rx="4" fill="#2563eb" />
+              <rect x="14" y="4" width="6" height="28" fill="#fde68a" />
+              <rect x="0" y="15" width="34" height="6" fill="#fde68a" />
+            </g>
+          </svg>
+        </div>
+
+        <p id="ornamentHint" class="mt-2 text-center text-xs text-amber-100/80">
+          Quả châu đang chờ Diễm mở: <span class="font-semibold text-gold" id="openedCount">0 / 6</span>
+        </p>
+      </section>
+
+      <!-- Right Column: Wishes Deck + Cozy Brick Fireplace -->
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        <!-- Wish Card -->
+        <section class="glass-card rounded-3xl p-5 sm:p-7">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="wishCategoryBadge" class="rounded-full bg-crimson/25 px-3 py-1 text-xs font-semibold text-rose-200 ring-1 ring-rose-400/35">
+                🎓 Đỗ Nguyện Vọng 1
+              </span>
+              <span id="wishCounter" class="text-xs text-slate-400">1 / 18</span>
+            </div>
+
+            <button id="copyWishBtn" type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-amber-100 transition hover:border-gold/60 hover:bg-gold/15 active:scale-95">
+              <span id="copyIcon">📋</span>
+              <span id="copyLabel">Sao chép</span>
+            </button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="categoryTabs" class="mb-5 flex flex-wrap gap-1.5" role="tablist" aria-label="Chủ đề lời chúc"></div>
+
+          <!-- Wish Display -->
+          <div id="wishBox" class="min-h-[146px] rounded-2xl border border-gold/20 bg-midnight/65 p-5 sm:p-6">
+            <p id="wishTitle" class="font-display text-2xl font-bold text-gold sm:text-3xl"></p>
+            <p id="wishText" class="mt-2.5 text-sm leading-relaxed text-amber-50/95 sm:text-base"></p>
+            <p id="wishNote" class="mt-3 text-xs italic text-rose-200/80"></p>
+          </div>
+
+          <!-- Primary Wish Controls -->
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button id="prevWishBtn" type="button"
+              class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/15 active:scale-95">
+              ← Trước
+            </button>
+
+            <button id="nextWishBtn" type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-crimson via-rose-600 to-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-900/50 transition hover:brightness-110 active:scale-[0.98] sm:flex-initial">
+              <span>✨ Đổi lời chúc</span>
+            </button>
+
+            <button id="randomWishBtn" type="button"
+              class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gold/40 bg-gold/15 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold/25 active:scale-95">
+              <span>🎲 Ngẫu nhiên</span>
+            </button>
+          </div>
+
+          <!-- Toast feedback (no alert()) -->
+          <div id="toastMsg" class="mt-3 hidden rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-2 text-xs font-medium text-emerald-200"></div>
+        </section>
+
+        <!-- Cozy Animated Brick Fireplace (Lò Sưởi) -->
+        <section class="glass-card relative overflow-hidden rounded-3xl p-5 sm:p-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-amber-100">Lò Sưởi Mùa Thi</h2>
+              <p class="text-xs text-slate-300">Ngồi cạnh lửa ấm cho bớt lạnh những tối ôn bài lớp 12 nhé Diễm.</p>
+            </div>
+            <button id="stokerBtn" type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-500/30 active:scale-95">
+              <span>🪵</span>
+              <span>Thêm củi ấm</span>
+            </button>
+          </div>
+
+          <div class="relative mx-auto max-w-2xl">
+            <!-- Warm ambient light pooling out of fireplace -->
+            <div class="hearth-ambient pointer-events-none absolute inset-x-12 bottom-0 top-12 rounded-full bg-orange-500/25 blur-3xl"></div>
+
+            <svg id="fireplaceSvg" viewBox="0 0 640 250" class="relative z-10 h-auto w-full select-none" role="img" aria-label="Lò sưởi gạch đỏ có lửa bập bùng và tất Giáng Sinh">
+              <defs>
+                <linearGradient id="mantelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6d3b24" />
+                  <stop offset="100%" stop-color="#3c1e12" />
+                </linearGradient>
+                <linearGradient id="fireOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#ff4d00" />
+                  <stop offset="55%" stop-color="#ff9d00" />
+                  <stop offset="100%" stop-color="#ffe680" />
+                </linearGradient>
+                <linearGradient id="fireCore" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#ffbe0b" />
+                  <stop offset="100%" stop-color="#fffdf2" />
+                </linearGradient>
+                <radialGradient id="hearthInner" cx="50%" cy="75%" r="65%">
+                  <stop offset="0%" stop-color="#ff8c24" stop-opacity="0.65" />
+                  <stop offset="65%" stop-color="#3b150c" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#140907" stop-opacity="1" />
+                </radialGradient>
+              </defs>
+
+              <!-- Garland on mantel -->
+              <path d="M40 52 Q170 76 320 50 Q470 76 600 52" fill="none" stroke="#196f4c" stroke-width="11" stroke-linecap="round" />
+              <circle cx="110" cy="63" r="6" fill="#e11d48" />
+              <circle cx="220" cy="62" r="6" fill="#f5c76b" />
+              <circle cx="320" cy="52" r="7" fill="#e11d48" />
+              <circle cx="420" cy="62" r="6" fill="#f5c76b" />
+              <circle cx="530" cy="63" r="6" fill="#e11d48" />
+
+              <!-- Hanging stockings -->
+              <g class="stocking" style="animation-delay: 0s;">
+                <rect x="142" y="54" width="16" height="10" rx="3" fill="#fef3c7" />
+                <path d="M144 64 L156 64 L156 96 Q156 108 140 108 L131 108 Q123 108 123 99 Q123 91 132 91 L144 91 Z" fill="#dc2626" />
+              </g>
+              <g class="stocking" style="animation-delay: 1.4s;">
+                <rect x="482" y="54" width="16" height="10" rx="3" fill="#fef3c7" />
+                <path d="M484 64 L496 64 L496 96 Q496 108 480 108 L471 108 Q463 108 463 99 Q463 91 472 91 L484 91 Z" fill="#059669" />
+              </g>
+
+              <!-- Brick frame -->
+              <rect x="76" y="66" width="488" height="172" rx="10" fill="#5e241d" stroke="#3a1410" stroke-width="3" />
+              <g id="brickPattern" opacity="0.55"></g>
+
+              <!-- Mantel shelf -->
+              <rect x="28" y="34" width="584" height="24" rx="7" fill="url(#mantelGrad)" />
+
+              <!-- Inner hearth arch -->
+              <path d="M170 238 L170 148 A150 96 0 0 1 470 148 L470 238 Z" fill="url(#hearthInner)" stroke="#2b100b" stroke-width="6" />
+
+              <!-- Firewood logs -->
+              <rect x="236" y="206" width="168" height="18" rx="7" transform="rotate(-5 320 215)" fill="#4b2515" />
+              <rect x="246" y="208" width="148" height="16" rx="6" transform="rotate(6 320 216)" fill="#6a361d" />
+
+              <!-- Flickering Flames -->
+              <g id="flameGroup">
+                <path class="flame-main" d="M242 214 Q236 168 274 134 Q282 162 296 154 Q302 114 324 92 Q348 122 356 152 Q374 136 398 168 Q404 196 392 216 Z" fill="url(#fireOuter)" />
+                <path class="flame-inner" d="M276 215 Q282 175 320 132 Q358 175 364 215 Z" fill="url(#fireCore)" />
+              </g>
+
+              <!-- Glowing embers -->
+              <g id="embersLayer"></g>
+            </svg>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="mt-8 pb-4 text-center text-xs text-slate-400">
+      Chúc Diễm có một mùa Giáng Sinh thật bình yên, rạng rỡ và chạm tay tới mọi mục tiêu lớp 12 ❤️
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. RICH VIETNAMESE WISHES DATA FOR DIỄM (LỚP 12)
+    // =========================================================================
+    const WISHES = [
+      // Thi cử & Đỗ đạt
+      {
+        category: 'exam',
+        badge: '🎓 Đỗ Nguyện Vọng 1',
+        title: 'Bút sắc, lòng an, điểm cao ngất!',
+        text: 'Giáng Sinh này chúc Diễm giữ trọn sự tự tin của cô nàng lớp 12 bản lĩnh. Đề nào cũng thấy quen, câu khó cũng hóa dễ, điểm thi rực rỡ để Nguyện vọng 1 gọi tên Diễm!',
+        note: 'Mẹo nhỏ: Nhớ ngủ đủ giấc trước ngày kiểm tra nhé.'
+      },
+      {
+        category: 'exam',
+        badge: '🎓 Đỗ Nguyện Vọng 1',
+        title: 'Chinh phục mọi mốc điểm mục tiêu',
+        text: 'Chúc từng trang đề cương Diễm lật qua đều biến thành điểm số xứng đáng. Tốt nghiệp trọn vẹn, xét tuyển suôn sẻ, cánh cửa đại học mơ ước rộng mở đón Diễm.',
+        note: 'Cố gắng hôm nay là tấm vé đẹp cho mùa hè năm sau.'
+      },
+      {
+        category: 'exam',
+        badge: '🎓 Đỗ Nguyện Vọng 1',
+        title: 'Bình tĩnh trước mọi câu hỏi bẫy',
+        text: 'Mong rằng mùa Giáng Sinh mang tới cho Diễm một cái đầu thật tỉnh táo và đôi tay thật vững vàng. Không tô nhầm đáp án, không sót ý tự luận, về đích thật oanh liệt!',
+        note: 'Diễm làm được mà!'
+      },
+      {
+        category: 'exam',
+        badge: '🎓 Đỗ Nguyện Vọng 1',
+        title: 'Ánh sao dẫn lối mùa thi',
+        text: 'Như ngôi sao trên đỉnh cây thông, chúc Diễm luôn có một mục tiêu sáng rõ để hướng tới. Dù chặng nước rút có hơi gấp gáp, Diễm vẫn sẽ cán đích với nụ cười tươi nhất.',
+        note: 'Tự hào về sự kiên trì của Diễm.'
+      },
+
+      // Sức khỏe & Giảm stress
+      {
+        category: 'health',
+        badge: '🍵 Sức Khỏe & Bình Yên',
+        title: 'Đặt bút xuống và thở thật sâu',
+        text: 'Lớp 12 không có nghĩa là phải gồng mình suốt 24/7. Chúc Diễm tối nay gác lại deadline, uống một ly trà ấm hoặc cacao nóng, để tâm trí được nghỉ ngơi trọn vẹn.',
+        note: 'Nghỉ ngơi cũng là một phần của chiến thắng.'
+      },
+      {
+        category: 'health',
+        badge: '🍵 Sức Khỏe & Bình Yên',
+        title: 'Mắt sáng, da xinh, năng lượng đầy',
+        text: 'Chúc Diễm bớt thức khuya quá đà, bớt lo âu vẩn vơ, ăn ngon miệng và giữ gìn sức khỏe thật tốt để đủ sức "chiến" trọn hai học kỳ cuối cùng.',
+        note: 'Nhớ uống đủ nước bên bàn học nha.'
+      },
+      {
+        category: 'health',
+        badge: '🍵 Sức Khỏe & Bình Yên',
+        title: 'Cơn gió lành xua tan mệt mỏi',
+        text: 'Mong mọi áp lực điểm số hay kỳ vọng xung quanh đều tan biến như bông tuyết gặp hơi ấm lò sưởi. Diễm xứng đáng được dịu dàng với chính mình.',
+        note: 'Chậm lại một nhịp cũng không sao.'
+      },
+
+      // Thanh xuân & Bạn bè
+      {
+        category: 'youth',
+        badge: '📸 Thanh Xuân Lớp 12',
+        title: 'Những trang lưu bút rực rỡ nhất',
+        text: 'Chúc Diễm có một mùa Giáng Sinh cuối cấp thật nhiều tiếng cười cùng bạn bè: những tấm ảnh chụp vội dưới hành lang, những xấp đề chuyền tay và những cái ôm thật chặt.',
+        note: 'Mai này nhìn lại, đây sẽ là thước phim đẹp nhất.'
+      },
+      {
+        category: 'youth',
+        badge: '📸 Thanh Xuân Lớp 12',
+        title: 'Rung chuông cuối cùng thật đáng nhớ',
+        text: 'Mong rằng năm lớp 12 của Diễm không chỉ có sách vở mà còn đầy ắp sự sẻ chia, những câu chuyện phiếm ấm áp và tình bạn bền lâu.',
+        note: 'Đừng quên xin chữ ký áo trắng nhé!'
+      },
+      {
+        category: 'youth',
+        badge: '📸 Thanh Xuân Lớp 12',
+        title: 'Giữ mãi nét cười trong trẻo',
+        text: 'Dù sau này mỗi người đi một ngả, chúc Diễm vẫn giữ được sự chân thành, dí dỏm và trái tim ấm áp như những ngày cùng nhau ngồi ở lớp 12.',
+        note: 'Kỷ niệm đẹp luôn ở đây.'
+      },
+
+      // Tương lai & Ước mơ
+      {
+        category: 'future',
+        badge: '🌟 Tương Lai Rạng Rỡ',
+        title: 'Hành trình mới đang chờ Diễm',
+        text: 'Chúc Diễm bước sang tuổi 18 và chặng đường đại học với thật nhiều cơ hội đẹp, gặp những người thầy tuyệt vời và những người bạn đồng hành tử tế.',
+        note: 'Thế giới rộng lớn đang chờ dấu chân Diễm.'
+      },
+      {
+        category: 'future',
+        badge: '🌟 Tương Lai Rạng Rỡ',
+        title: 'Tỏa sáng theo cách của riêng Diễm',
+        text: 'Không cần phải giống bất kỳ ai, chúc Diễm luôn tự tin theo đuổi đam mê, dám thử thách và rực rỡ theo đúng nhịp điệu của riêng mình.',
+        note: 'Chúc Diễm luôn gặp may mắn.'
+      },
+      {
+        category: 'future',
+        badge: '🌟 Tương Lai Rạng Rỡ',
+        title: 'Món quà lớn nhất là niềm tin',
+        text: 'Giáng Sinh này tặng Diễm một niềm tin vững chắc: mọi nỗ lực chân thành rồi sẽ nở hoa đúng mùa. Cứ bước tiếp, điều tốt đẹp sẽ tới.',
+        note: 'Vững vàng nhé cô gái lớp 12!'
+      },
+
+      // Ấm áp & Ngọt ngào
+      {
+        category: 'cozy',
+        badge: '🕯️ Ấm Áp Mùa Đông',
+        title: 'Ngọt ngào như kẹo gậy Giáng Sinh',
+        text: 'Chúc Diễm nhận được thật nhiều lời chúc dễ thương, nhiều món quà nhỏ xinh và những tin nhắn hỏi thăm đúng lúc nhất trong đêm Noel.',
+        note: 'Merry Christmas, Diễm!'
+      },
+      {
+        category: 'cozy',
+        badge: '🕯️ Ấm Áp Mùa Đông',
+        title: 'Bình yên bên ánh đèn vàng',
+        text: 'Chúc căn phòng nhỏ của Diễm đêm nay luôn ngập tràn ánh đèn ấm áp, mùi thơm dịu nhẹ và cảm giác an toàn tuyệt đối.',
+        note: 'Ngủ thật ngon nhé.'
+      },
+      {
+        category: 'cozy',
+        badge: '🕯️ Ấm Áp Mùa Đông',
+        title: 'May mắn gõ cửa từng khung giờ',
+        text: 'Chúc Diễm năm nay may mắn nhân đôi, niềm vui nhân ba, buồn phiền chia hết cho không — chuẩn bị đón một năm mới bứt phá!',
+        note: 'Hẹn Diễm ở những mùa Giáng Sinh rực rỡ hơn.'
+      },
+      {
+        category: 'cozy',
+        badge: '🕯️ Ấm Áp Mùa Đông',
+        title: 'Lời chúc giấu trong quả châu',
+        text: 'Nếu có điều ước nào Diễm chưa kịp nói thành lời, chúc ông già Noel âm thầm xếp gọn nó vào chiếc tất treo bên lò sưởi cho Diễm.',
+        note: 'Ước gì được nấy nha Diễm.'
+      },
+      {
+        category: 'cozy',
+        badge: '🕯️ Ấm Áp Mùa Đông',
+        title: 'Rực rỡ như cây thông đêm nay',
+        text: 'Chúc Diễm luôn là phiên bản rạng rỡ nhất của chính mình — thông minh, dịu dàng và không bao giờ ngừng tỏa sáng.',
+        note: 'Giáng Sinh an lành!'
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Tất cả' },
+      { id: 'exam', label: '🎓 Thi cử' },
+      { id: 'health', label: '🍵 Sức khỏe' },
+      { id: 'youth', label: '📸 Thanh xuân' },
+      { id: 'future', label: '🌟 Tương lai' },
+      { id: 'cozy', label: '🕯️ Ấm áp' }
+    ];
+
+    const ORNAMENT_WISHES = [
+      { color: '#ef4444', cx: 145, cy: 162, wishIndex: 0 },
+      { color: '#f59e0b', cx: 215, cy: 164, wishIndex: 4 },
+      { color: '#38bdf8', cx: 122, cy: 244, wishIndex: 7 },
+      { color: '#f472b6', cx: 238, cy: 246, wishIndex: 10 },
+      { color: '#a855f7', cx: 104, cy: 332, wishIndex: 13 },
+      { color: '#fbbf24', cx: 256, cy: 332, wishIndex: 16 }
+    ];
+
+    // =========================================================================
+    // 2. STATE & DOM REFERENCES
+    // =========================================================================
+    let activeCategory = 'all';
+    let currentIndex = 0;
+    const openedOrnaments = new Set();
+
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const wishBadgeEl = document.getElementById('wishCategoryBadge');
+    const wishCounterEl = document.getElementById('wishCounter');
+    const wishTitleEl = document.getElementById('wishTitle');
+    const wishTextEl = document.getElementById('wishText');
+    const wishNoteEl = document.getElementById('wishNote');
+    const wishBoxEl = document.getElementById('wishBox');
+    const toastEl = document.getElementById('toastMsg');
+
+    function getFilteredWishes() {
+      if (activeCategory === 'all') return WISHES;
+      return WISHES.filter(w => w.category === activeCategory);
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 2800);
+    }
+
+    function renderCategoryTabs() {
+      categoryTabsEl.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat.label;
+        const isActive = cat.id === activeCategory;
+        btn.className = isActive
+          ? 'rounded-xl bg-gold/25 px-3 py-1.5 text-xs font-semibold text-gold ring-1 ring-gold/60 transition'
+          : 'rounded-xl bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/10 transition';
+        btn.addEventListener('click', () => {
+          activeCategory = cat.id;
+          currentIndex = 0;
+          renderCategoryTabs();
+          renderWish();
+        });
+        categoryTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderWish(wishOverride = null) {
+      const list = getFilteredWishes();
+      const item = wishOverride || list[currentIndex % list.length];
+
+      wishBoxEl.classList.remove('wish-animate');
+      void wishBoxEl.offsetWidth; // trigger reflow
+      wishBoxEl.classList.add('wish-animate');
+
+      wishBadgeEl.textContent = item.badge;
+      wishTitleEl.textContent = item.title;
+      wishTextEl.textContent = item.text;
+      wishNoteEl.textContent = item.note;
+
+      if (wishOverride) {
+        wishCounterEl.textContent = 'Quà từ cây thông';
+      } else {
+        wishCounterEl.textContent = `${(currentIndex % list.length) + 1} / ${list.length}`;
+      }
+    }
+
+    // =========================================================================
+    // 3. BUILD SVG TREE LIGHTS, ORNAMENTS & FIREPLACE DETAILS
+    // =========================================================================
+    function buildTreeDecorations() {
+      const lightsGroup = document.getElementById('fairyLights');
+      const ornamentsGroup = document.getElementById('ornamentsLayer');
+      const palette = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#fff7ed'];
+
+      const bulbCoords = [
+        [162, 118], [198, 122], [140, 152], [220, 150],
+        [118, 206], [160, 214], [202, 212], [244, 206],
+        [98, 286], [145, 298], [182, 292], [220, 298], [264, 288],
+        [82, 344], [134, 348], [180, 346], [228, 348], [278, 344]
+      ];
+
+      bulbCoords.forEach(([x, y], idx) => {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', x);
+        c.setAttribute('cy', y);
+        c.setAttribute('r', 3.4);
+        c.setAttribute('fill', palette[idx % palette.length]);
+        c.setAttribute('class', 'light-bulb');
+        c.style.setProperty('--dur', `${1.4 + (idx % 5) * 0.35}s`);
+        c.style.setProperty('--delay', `${(idx % 6) * 0.22}s`);
+        lightsGroup.appendChild(c);
+      });
+
+      ORNAMENT_WISHES.forEach((orn, idx) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'ornament-btn');
+        g.setAttribute('role', 'button');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('aria-label', `Mở lời chúc quả châu số ${idx + 1}`);
+
+        const cap = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        cap.setAttribute('x', orn.cx - 4);
+        cap.setAttribute('y', orn.cy - 14);
+        cap.setAttribute('width', 8);
+        cap.setAttribute('height', 5);
+        cap.setAttribute('rx', 1.5);
+        cap.setAttribute('fill', '#fde68a');
+
+        const ball = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ball.setAttribute('cx', orn.cx);
+        ball.setAttribute('cy', orn.cy);
+        ball.setAttribute('r', 11.5);
+        ball.setAttribute('fill', orn.color);
+        ball.setAttribute('stroke', '#fff8db');
+        ball.setAttribute('stroke-width', '1.4');
+
+        const shine = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        shine.setAttribute('cx', orn.cx - 4);
+        shine.setAttribute('cy', orn.cy - 4.5);
+        shine.setAttribute('r', 3);
+        shine.setAttribute('fill', '#ffffff');
+        shine.setAttribute('opacity', '0.75');
+
+        g.appendChild(cap);
+        g.appendChild(ball);
+        g.appendChild(shine);
+
+        const openAction = () => {
+          openedOrnaments.add(idx);
+          document.getElementById('openedCount').textContent = `${openedOrnaments.size} / ${ORNAMENT_WISHES.length}`;
+          shine.setAttribute('fill', '#fde047');
+          const chosenWish = WISHES[orn.wishIndex % WISHES.length];
+          renderWish(chosenWish);
+          playChime(523.25 + idx * 65);
+          showToast(`🎁 Diễm đã mở quả châu #${idx + 1}!`);
+        };
+
+        g.addEventListener('click', openAction);
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAction();
+          }
+        });
+
+        ornamentsGroup.appendChild(g);
+      });
+    }
+
+    function buildFireplaceBricks() {
+      const bricksEl = document.getElementById('brickPattern');
+      const rows = 6;
+      const brickH = 24;
+      for (let r = 0; r < rows; r++) {
+        const y = 74 + r * brickH;
+        const offset = (r % 2) * 28;
+        for (let x = 84 - offset; x < 540; x += 58) {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', x);
+          rect.setAttribute('y', y);
+          rect.setAttribute('width', 52);
+          rect.setAttribute('height', 18);
+          rect.setAttribute('rx', 3);
+          rect.setAttribute('fill', r % 2 === 0 ? '#7c2d23' : '#6a241c');
+          bricksEl.appendChild(rect);
+        }
+      }
+    }
+
+    // Floating embers inside fireplace
+    const embers = [];
+    function initEmbers() {
+      const layer = document.getElementById('embersLayer');
+      for (let i = 0; i < 12; i++) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', (1.5 + Math.random() * 2.2).toFixed(1));
+        c.setAttribute('fill', '#ffd166');
+        layer.appendChild(c);
+        embers.push({
+          el: c,
+          x: 250 + Math.random() * 140,
+          y: 130 + Math.random() * 85,
+          vy: 0.4 + Math.random() * 0.9,
+          vx: (Math.random() - 0.5) * 0.6,
+          life: Math.random()
+        });
+      }
+    }
+
+    function updateEmbers() {
+      embers.forEach(e => {
+        e.y -= e.vy;
+        e.x += e.vx + Math.sin(e.life * 6) * 0.25;
+        e.life += 0.015;
+        if (e.y < 95 || e.life > 1.2) {
+          e.y = 212;
+          e.x = 255 + Math.random() * 130;
+          e.life = 0;
+        }
+        e.el.setAttribute('cx', e.x.toFixed(1));
+        e.el.setAttribute('cy', e.y.toFixed(1));
+        e.el.setAttribute('opacity', Math.max(0, 1 - e.life).toFixed(2));
+      });
+    }
+
+    // =========================================================================
+    // 4. FALLING SNOW CANVAS WITH WIND & INTENSITY TOGGLE
+    // =========================================================================
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    const snowModes = [
+      { label: 'Tuyết: Vừa', count: 110, speedScale: 1 },
+      { label: 'Tuyết: Dày', count: 220, speedScale: 1.35 },
+      { label: 'Tuyết: Tắt', count: 0, speedScale: 0 }
+    ];
+    let snowModeIdx = 0;
+    let flakes = [];
+
+    function resizeSnowCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function createFlakes() {
+      const mode = snowModes[snowModeIdx];
+      flakes = Array.from({ length: mode.count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.1 + Math.random() * 3.1,
+        vy: 0.7 + Math.random() * 1.6,
+        drift: Math.random() * Math.PI * 2,
+        opacity: 0.35 + Math.random() * 0.65
+      }));
+    }
+
+    let windPhase = 0;
+    function animateFrame() {
+      updateEmbers();
+
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      const mode = snowModes[snowModeIdx];
+      if (mode.count > 0) {
+        windPhase += 0.008;
+        const wind = Math.sin(windPhase) * 0.65;
+        flakes.forEach(f => {
+          f.y += f.vy * mode.speedScale;
+          f.drift += 0.015;
+          f.x += wind + Math.cos(f.drift) * 0.45;
+
+          if (f.y > snowCanvas.height + 10) {
+            f.y = -10;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width + 10) f.x = -10;
+          if (f.x < -10) f.x = snowCanvas.width + 10;
+
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(236, 246, 255, ${f.opacity})`;
+          snowCtx.fill();
+        });
+      }
+
+      requestAnimationFrame(animateFrame);
+    }
+
+    // =========================================================================
+    // 5. OPTIONAL WEB AUDIO API CHRISTMAS CHIME / MELODY
+    // =========================================================================
+    let audioCtx = null;
+    let musicTimer = null;
+    let isMusicOn = false;
+
+    // Jingle Bells snippet (frequencies in Hz)
+    const MELODY = [
+      [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
+      [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
+      [659.25, 0.35], [783.99, 0.35], [523.25, 0.45], [587.33, 0.25], [659.25, 0.9]
+    ];
+
+    function playChime(freq, duration = 0.45, volume = 0.05) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      } catch (_) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function startMelodyLoop() {
+      let step = 0;
+      const playNext = () => {
+        if (!isMusicOn) return;
+        const [freq, dur] = MELODY[step % MELODY.length];
+        playChime(freq, dur * 1.15, 0.04);
+        step++;
+        musicTimer = setTimeout(playNext, dur * 1000);
+      };
+      playNext();
+    }
+
+    function stopMelodyLoop() {
+      clearTimeout(musicTimer);
+      musicTimer = null;
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('nextWishBtn').addEventListener('click', () => {
+      const list = getFilteredWishes();
+      currentIndex = (currentIndex + 1) % list.length;
+      renderWish();
+      playChime(659.25, 0.25, 0.035);
+    });
+
+    document.getElementById('prevWishBtn').addEventListener('click', () => {
+      const list = getFilteredWishes();
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      renderWish();
+    });
+
+    document.getElementById('randomWishBtn').addEventListener('click', () => {
+      const list = getFilteredWishes();
+      if (list.length > 1) {
+        let next = Math.floor(Math.random() * list.length);
+        if (next === currentIndex) next = (next + 1) % list.length;
+        currentIndex = next;
+      }
+      renderWish();
+      playChime(783.99, 0.3, 0.035);
+    });
+
+    document.getElementById('copyWishBtn').addEventListener('click', () => {
+      const textToCopy = `${wishTitleEl.textContent}\n${wishTextEl.textContent}`;
+      const temp = document.createElement('textarea');
+      temp.value = textToCopy;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Đã sao chép lời chúc cho Diễm!');
+      } catch (_) {
+        showToast('Không thể tự động sao chép, Diễm bôi đen nhé.');
+      }
+      document.body.removeChild(temp);
+    });
+
+    document.getElementById('snowToggleBtn').addEventListener('click', () => {
+      snowModeIdx = (snowModeIdx + 1) % snowModes.length;
+      document.getElementById('snowLabel').textContent = snowModes[snowModeIdx].label;
+      createFlakes();
+    });
+
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      isMusicOn = !isMusicOn;
+      const btn = document.getElementById('musicToggleBtn');
+      btn.setAttribute('aria-pressed', String(isMusicOn));
+      document.getElementById('musicIcon').textContent = isMusicOn ? '🎵' : '🔇';
+      document.getElementById('musicLabel').textContent = isMusicOn ? 'Nhạc Giáng Sinh: Bật' : 'Nhạc Giáng Sinh: Tắt';
+      if (isMusicOn) {
+        startMelodyLoop();
+      } else {
+        stopMelodyLoop();
+      }
+    });
+
+    document.getElementById('stokerBtn').addEventListener('click', () => {
+      const flameGroup = document.getElementById('flameGroup');
+      flameGroup.style.transform = 'scale(1.14)';
+      flameGroup.style.transition = 'transform 0.35s ease';
+      setTimeout(() => {
+        flameGroup.style.transform = 'scale(1)';
+      }, 900);
+      for (let i = 0; i < 4; i++) {
+        embers.push({
+          el: (() => {
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('r', '2.5');
+            c.setAttribute('fill', '#ffe680');
+            document.getElementById('embersLayer').appendChild(c);
+            return c;
+          })(),
+          x: 270 + Math.random() * 100,
+          y: 195,
+          vy: 1.1 + Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 1.2,
+          life: 0
+        });
+      }
+      if (embers.length > 26) {
+        const extra = embers.splice(0, 4);
+        extra.forEach(item => item.el.remove());
+      }
+      playChime(440, 0.35, 0.03);
+      showToast('🪵 Lò sưởi vừa được thêm củi, ấm áp hơn rồi!');
+    });
+
+    window.addEventListener('resize', () => {
+      resizeSnowCanvas();
+      createFlakes();
+    });
+
+    // Boot
+    resizeSnowCanvas();
+    createFlakes();
+    buildTreeDecorations();
+    buildFireplaceBricks();
+    initEmbers();
+    renderCategoryTabs();
+    renderWish();
+    animateFrame();
+  </script>
+</body>
+</html>
